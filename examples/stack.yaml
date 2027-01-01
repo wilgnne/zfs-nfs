@@ -1,0 +1,21 @@
+services:
+  exemplo:
+    image: alpine:3.22
+    command: ["sh", "-c", "ls /models && sleep 3600"]
+    volumes:
+      - models:/models:ro
+      - cache:/cache
+
+volumes:
+  models:
+    driver: zfs-nfs
+    driver_opts:
+      class: models
+      size: "500G"
+      retain: "true"
+  cache:
+    driver: zfs-nfs
+    driver_opts:
+      class: cache
+      size: "100G"
+      retain: "true"
